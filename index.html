@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MIDOX VIP NUMÉRO — الخزنة الرسمية لأرقام إنوي الفاخرة. بدون اشتراك، توصيل فابور، دفع عند الاستلام." />
+  <meta name="keywords" content="inwi, رقم VIP, أرقام فاخرة المغرب, MIDOX VIP, numéro inwi" />
+  <meta property="og:title" content="MIDOX VIP NUMÉRO | أرقام INWI الفاخرة" />
+  <meta property="og:description" content="أرقام إنوي VIP بدون اشتراك — توصيل مجاني — دفع عند الاستلام" />
+  <meta property="og:type" content="website" />
+  <title>MIDOX VIP NUMÉRO | أرقام INWI الفاخرة</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ─── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --gold:      #D4AF37;
+      --gold-lt:   #F3D97A;
+      --gold-dk:   #9A7D1A;
+      --inwi:      #E6007E;
+      --inwi-dk:   #9B0055;
+      --green-wa:  #25D366;
+      --bg:        #060608;
+      --bg2:       #0E0E12;
+      --bg3:       #16161C;
+      --text:      #F0EDE6;
+      --muted:     #7A7880;
+      --border:    rgba(212,175,55,.18);
+      --glass:     rgba(255,255,255,.03);
+      --radius:    1.6rem;
+      --font-ar:   'Tajawal', sans-serif;
+      --font-en:   'Playfair Display', serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+    }
+
+    /* ─── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-ar);
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ─── GRAIN OVERLAY ──────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+      background-repeat: repeat; background-size: 128px 128px;
+      opacity: .6;
+    }
+
+    /* ─── AMBIENT BLOBS ──────────────────────────────────── */
+    .blob {
+      position: fixed; border-radius: 50%; filter: blur(100px);
+      pointer-events: none; z-index: 0; opacity: .25;
+    }
+    .blob-1 { width: 600px; height: 600px; top: -200px; right: -150px; background: radial-gradient(circle, var(--inwi), transparent 70%); }
+    .blob-2 { width: 500px; height: 500px; bottom: -180px; left: -150px; background: radial-gradient(circle, var(--gold-dk), transparent 70%); }
+
+    /* ─── SCROLLBAR ──────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-dk); border-radius: 99px; }
+
+    /* ─── UTILITY ────────────────────────────────────────── */
+    .z1 { position: relative; z-index: 1; }
+    .gold { color: var(--gold); }
+    .inwi-c { color: var(--inwi); }
+    .mono { font-family: var(--font-mono); }
+    .serif { font-family: var(--font-en); }
+
+    /* ─── DIVIDER LINE ───────────────────────────────────── */
+    .divider {
+      width: 60px; height: 2px; margin: 0 auto 1.5rem;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ─── GLASS CARD ─────────────────────────────────────── */
+    .glass {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+
+    /* ─── GOLD BUTTON ────────────────────────────────────── */
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-lt) 50%, var(--gold) 100%);
+      background-size: 200% 100%;
+      color: #000; font-weight: 900; border: none; cursor: pointer;
+      padding: .85rem 2.2rem; border-radius: 99px;
+      font-family: var(--font-ar); font-size: 1rem;
+      transition: background-position .4s ease, transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 24px rgba(212,175,55,.35);
+      white-space: nowrap;
+    }
+    .btn-gold:hover { background-position: 100% 0; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(212,175,55,.5); }
+    .btn-gold:active { transform: translateY(0); }
+
+    /* ─── WHATSAPP BUTTON ────────────────────────────────── */
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: var(--green-wa); color: #000; font-weight: 900;
+      padding: .85rem 2rem; border-radius: 99px; cursor: pointer;
+      font-family: var(--font-ar); font-size: 1rem; border: none;
+      transition: transform .2s, box-shadow .2s, filter .2s;
+      box-shadow: 0 4px 20px rgba(37,211,102,.4);
+      white-space: nowrap;
+    }
+    .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,.55); filter: brightness(1.08); }
+
+    /* ─── TOP BANNER ─────────────────────────────────────── */
+    #top-banner {
+      background: linear-gradient(90deg, var(--inwi-dk), #1A0030 50%, var(--inwi-dk));
+      text-align: center; padding: .5rem 1rem;
+      font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+      color: #fff; position: relative; z-index: 50;
+    }
+    #top-banner .live-dot {
+      display: inline-block; width: 7px; height: 7px;
+      border-radius: 50%; background: #4ade80;
+      animation: livePulse 1.5s infinite; vertical-align: middle; margin-left: .4rem;
+    }
+    @keyframes livePulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(74,222,128,.7); }
+      50%      { box-shadow: 0 0 0 7px rgba(74,222,128,0); }
+    }
+
+    /* ─── MARQUEE ────────────────────────────────────────── */
+    #marquee-wrap {
+      background: rgba(0,0,0,.92); border-bottom: 1px solid var(--border);
+      overflow: hidden; white-space: nowrap; padding: .6rem 0;
+      position: sticky; top: 0; z-index: 40;
+    }
+    .marquee-inner {
+      display: inline-flex; gap: 3rem;
+      animation: scrollLeft 30s linear infinite;
+    }
+    @keyframes scrollLeft {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-item { display: inline-flex; align-items: center; gap: .5rem; font-size: .8rem; font-weight: 700; color: #fff; }
+    .marquee-item i { font-size: 1rem; }
+
+    /* ─── NAVBAR ─────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 44px; z-index: 39;
+      background: rgba(6,6,8,.85); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: .9rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+    .nav-brand strong { font-family: var(--font-en); font-size: 1.25rem; color: var(--gold); letter-spacing: .1em; line-height: 1; }
+    .nav-brand span { font-size: .65rem; font-weight: 900; color: var(--inwi); letter-spacing: .25em; text-transform: uppercase; }
+
+    /* ─── HERO ───────────────────────────────────────────── */
+    #hero {
+      min-height: 100svh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 5rem 1.5rem 4rem; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      border: 1px solid var(--border); border-radius: 99px;
+      padding: .4rem 1.2rem; font-size: .78rem; font-weight: 700;
+      color: var(--gold); margin-bottom: 2rem; letter-spacing: .06em;
+      background: rgba(212,175,55,.06);
+    }
+    .hero-title {
+      font-family: var(--font-en); font-size: clamp(3.5rem, 12vw, 8rem);
+      font-weight: 900; line-height: .9; letter-spacing: -.02em;
+      color: #fff; margin-bottom: 1.2rem;
+    }
+    .hero-title .accent { color: var(--gold); display: block; }
+    .hero-sub {
+      font-size: clamp(.95rem, 2.5vw, 1.2rem); color: var(--muted);
+      font-weight: 500; max-width: 520px; line-height: 1.7;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .hero-scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .4rem;
+      font-size: .7rem; color: var(--muted); letter-spacing: .1em; text-transform: uppercase;
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollFade 2s ease-in-out infinite;
+    }
+    @keyframes scrollFade {
+      0%,100% { opacity: 0; transform: scaleY(.5) translateY(-10px); }
+      50%      { opacity: 1; transform: scaleY(1) translateY(0); }
+    }
+
+    /* hero bg number */
+    .hero-bg-text {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-en); font-size: clamp(8rem, 35vw, 28rem);
+      font-weight: 900; color: transparent;
+      -webkit-text-stroke: 1px rgba(212,175,55,.07);
+      pointer-events: none; user-select: none;
+      white-space: nowrap; z-index: 0; letter-spacing: -.04em;
+    }
+
+    /* ─── TRUST STRIP ────────────────────────────────────── */
+    #trust {
+      background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 1.8rem 1.5rem;
+    }
+    .trust-grid {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem;
+    }
+    .trust-item {
+      display: flex; flex-direction: column; align-items: center;
+      gap: .5rem; text-align: center;
+    }
+    .trust-icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; border: 1px solid var(--border);
+    }
+    .trust-item p { font-size: .75rem; font-weight: 700; color: var(--muted); line-height: 1.4; }
+    .trust-item strong { font-size: .85rem; color: #fff; }
+
+    /* ─── HOW IT WORKS ───────────────────────────────────── */
+    #how { padding: 6rem 1.5rem; }
+    .section-header { text-align: center; margin-bottom: 4rem; }
+    .section-label {
+      font-size: .7rem; font-weight: 900; letter-spacing: .25em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: .8rem;
+    }
+    .section-title {
+      font-family: var(--font-en); font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900; color: #fff; line-height: 1.1;
+    }
+    .steps-grid {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+      gap: 2rem; position: relative;
+    }
+    .step-card {
+      glass: var(--glass); border: 1px solid var(--border);
+      background: var(--glass); border-radius: var(--radius);
+      padding: 2.5rem 2rem; text-align: center;
+      backdrop-filter: blur(12px);
+      transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+    .step-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold);
+      box-shadow: 0 20px 50px rgba(212,175,55,.15);
+    }
+    .step-num {
+      font-family: var(--font-en); font-size: 3.5rem; font-weight: 900;
+      color: var(--gold); opacity: .3; line-height: 1; margin-bottom: .6rem;
+    }
+    .step-icon-wrap {
+      width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; border: 1px solid var(--border);
+    }
+    .step-card h4 { font-size: 1.1rem; font-weight: 900; margin-bottom: .8rem; }
+    .step-card p { font-size: .88rem; color: var(--muted); line-height: 1.7; font-weight: 500; }
+
+    /* ─── CATALOG ────────────────────────────────────────── */
+    #catalog { padding: 4rem 1.5rem 6rem; }
+    .cat-tier-header {
+      display: flex; align-items: center; gap: 1rem;
+      justify-content: flex-end; padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border); margin: 4rem 0 2rem;
+    }
+    .cat-tier-header h4 { font-family: var(--font-en); font-size: clamp(1.5rem, 4vw, 2.4rem); font-weight: 900; }
+    .cat-tier-header i { font-size: 2rem; }
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
+      gap: 1.5rem;
+    }
+
+    /* number card */
+    .num-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.8rem;
+      display: flex; flex-direction: column; gap: 1.2rem;
+      position: relative; overflow: hidden;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+    }
+    .num-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0; transition: opacity .3s;
+    }
+    .num-card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 18px 40px rgba(212,175,55,.12); }
+    .num-card:hover::before { opacity: 1; }
+
+    .card-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      background: linear-gradient(135deg, #b91c1c, #ef4444);
+      color: #fff; font-size: .65rem; font-weight: 900;
+      padding: .3rem .7rem; border-radius: 99px; letter-spacing: .06em;
+    }
+    .card-score {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .score-badge {
+      background: rgba(212,175,55,.1); border: 1px solid rgba(212,175,55,.3);
+      border-radius: 8px; padding: .4rem .7rem; text-align: center;
+    }
+    .score-badge span { display: block; font-size: .6rem; color: var(--gold); font-weight: 900; text-transform: uppercase; letter-spacing: .1em; }
+    .score-badge strong { font-family: var(--font-mono); font-size: 1.1rem; color: #fff; }
+    .card-network { font-size: .65rem; font-weight: 900; color: var(--green-wa); letter-spacing: .06em; display: flex; align-items: center; gap: .3rem; }
+    .card-number {
+      font-family: var(--font-mono); font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 700; color: #fff; letter-spacing: .08em;
+      text-align: right; text-shadow: 0 0 20px rgba(255,255,255,.15);
+    }
+    .card-reason {
+      background: rgba(212,175,55,.04); border: 1px solid rgba(212,175,55,.12);
+      border-radius: 12px; padding: 1rem; font-size: .82rem; color: var(--muted);
+      font-weight: 500; line-height: 1.6; position: relative;
+    }
+    .card-reason-label {
+      font-size: .65rem; font-weight: 900; color: var(--gold);
+      letter-spacing: .1em; text-transform: uppercase; margin-bottom: .4rem;
+      display: flex; align-items: center; gap: .4rem;
+    }
+    .card-footer { display: flex; justify-content: space-between; align-items: flex-end; }
+    .price-block { text-align: right; }
+    .price-old { font-size: .82rem; color: var(--muted); text-decoration: line-through; font-weight: 600; }
+    .price-new { font-family: var(--font-mono); font-size: 1.8rem; font-weight: 700; color: #fff; line-height: 1; }
+    .price-new span { font-size: .8rem; color: var(--gold); }
+    .price-note { font-size: .65rem; color: var(--green-wa); font-weight: 700; margin-top: .3rem; }
+
+    /* ─── TESTIMONIALS ───────────────────────────────────── */
+    #reviews { padding: 6rem 1.5rem; background: var(--bg2); }
+    .reviews-grid {
+      max-width: 1000px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap: 1.8rem;
+    }
+    .review-card {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.8rem;
+      transition: transform .3s, border-color .3s;
+    }
+    .review-card:hover { transform: translateY(-5px); border-color: var(--green-wa); }
+    .review-header { display: flex; align-items: center; gap: .8rem; margin-bottom: 1rem; justify-content: flex-end; }
+    .review-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1rem; flex-shrink: 0;
+      border: 2px solid var(--green-wa);
+    }
+    .review-meta { text-align: right; }
+    .review-meta strong { font-size: .9rem; color: #fff; }
+    .review-meta span { display: block; font-size: .68rem; color: var(--green-wa); font-weight: 700; margin-top: .1rem; }
+    .review-bubble {
+      background: #dcf8c6; color: #1a1a1a; border-radius: 1rem 1rem 0 1rem;
+      padding: 1rem 1.1rem; font-size: .83rem; line-height: 1.65; font-weight: 600;
+      direction: ltr;
+    }
+    .review-time { text-align: right; margin-top: .5rem; font-size: .65rem; color: var(--muted); display: flex; justify-content: flex-end; align-items: center; gap: .3rem; }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: var(--bg); border-top: 1px solid var(--border);
+      padding: 3.5rem 1.5rem; text-align: center;
+    }
+    footer .brand { font-family: var(--font-en); font-size: 1.6rem; font-weight: 900; color: var(--gold); margin-bottom: .5rem; letter-spacing: .1em; }
+    footer p { font-size: .78rem; color: var(--muted); }
+
+    /* ─── FLOATING WA ────────────────────────────────────── */
+    #wa-float {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 60;
+      width: 58px; height: 58px; background: var(--green-wa);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; color: #fff; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(37,211,102,.5);
+      animation: waPulse 2.5s infinite;
+      transition: transform .2s;
+    }
+    #wa-float:hover { transform: scale(1.1); }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,.5); }
+      50%      { box-shadow: 0 4px 36px rgba(37,211,102,.8), 0 0 0 12px rgba(37,211,102,.1); }
+    }
+
+    /* ─── SALES POPUP ────────────────────────────────────── */
+    #sales-popup {
+      position: fixed; bottom: 5.5rem; left: 1rem; z-index: 55;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-right: 3px solid var(--green-wa);
+      border-radius: 1rem; padding: 1rem 1.2rem;
+      display: flex; align-items: center; gap: .9rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,.7);
+      direction: rtl; max-width: 280px;
+      transform: translateY(200%); opacity: 0;
+      transition: transform .55s cubic-bezier(.68,-.55,.27,1.55), opacity .55s ease;
+    }
+    #sales-popup.show { transform: translateY(0); opacity: 1; }
+    .popup-icon {
+      width: 38px; height: 38px; flex-shrink: 0;
+      background: rgba(37,211,102,.15); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--green-wa); font-size: 1rem;
+    }
+    .popup-body p { font-size: .8rem; font-weight: 700; color: #fff; }
+    .popup-body .popup-num { font-family: var(--font-mono); font-size: .75rem; color: var(--gold); font-weight: 700; margin-top: .2rem; }
+    .popup-body .popup-tag { font-size: .65rem; color: var(--green-wa); font-weight: 700; }
+
+    /* ─── REVEAL ANIMATION ───────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── MOBILE TWEAKS ──────────────────────────────────── */
+    @media (max-width: 640px) {
+      .trust-grid { grid-template-columns: 1fr 1fr; }
+      .trust-item:last-child { grid-column: 1/-1; }
+      .hero-title { font-size: clamp(3rem, 18vw, 5rem); }
+      .num-card { padding: 1.4rem; }
+      .card-number { font-size: 1.5rem; }
+      #sales-popup { max-width: 90vw; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Ambient blobs -->
+  <div class="blob blob-1" aria-hidden="true"></div>
+  <div class="blob blob-2" aria-hidden="true"></div>
+
+  <!-- ── TOP BANNER ── -->
+  <div id="top-banner" role="banner">
+    <span class="live-dot" aria-hidden="true"></span>
+    <span id="visitor-count">74</span> زبون يتصفح الموقع الآن &nbsp;·&nbsp;
+    <span style="color:var(--gold-lt)">🔥 صولد محدود — تنتهي الأرقام اليوم!</span>
+  </div>
+
+  <!-- ── MARQUEE ── -->
+  <div id="marquee-wrap" aria-hidden="true">
+    <div class="marquee-inner">
+      <span class="marquee-item"><i class="fa-solid fa-ban" style="color:var(--inwi)"></i> بلا اشتراك شهري</span>
+      <span class="marquee-item"><i class="fa-solid fa-truck-fast" style="color:var(--gold)"></i> توصيل فابور للباب</span>
+      <span class="marquee-item"><i class="fa-solid fa-id-card" style="color:#60a5fa"></i> كارطة بسميتك 100%</span>
+      <span class="marquee-item"><i class="fa-solid fa-hand-holding-dollar" style="color:var(--green-wa)"></i> جرب عاد خلصنا</span>
+      <span class="marquee-item"><i class="fa-solid fa-ban" style="color:var(--inwi)"></i> بلا اشتراك شهري</span>
+      <span class="marquee-item"><i class="fa-solid fa-truck-fast" style="color:var(--gold)"></i> توصيل فابور للباب</span>
+      <span class="marquee-item"><i class="fa-solid fa-id-card" style="color:#60a5fa"></i> كارطة بسميتك 100%</span>
+      <span class="marquee-item"><i class="fa-solid fa-hand-holding-dollar" style="color:var(--green-wa)"></i> جرب عاد خلصنا</span>
+    </div>
+  </div>
+
+  <!-- ── NAVBAR ── -->
+  <nav>
+    <div class="nav-brand">
+      <strong>MIDOX VIP</strong>
+      <span>NUMÉRO</span>
+    </div>
+    <a href="https://wa.me/212638388885" target="_blank" rel="noopener" class="btn-wa" aria-label="تواصل عبر الواتساب">
+      <i class="fa-brands fa-whatsapp"></i> <span>حجز عبر الواتساب</span>
+    </a>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section id="hero">
+    <div class="hero-bg-text" aria-hidden="true">INWI</div>
+    <div class="z1">
+      <div class="hero-eyebrow reveal">
+        <i class="fa-solid fa-gem" style="color:var(--inwi)"></i>
+        الخزنة الرسمية لأرقام إنوي VIP
+      </div>
+      <h1 class="hero-title reveal" style="transition-delay:.1s">
+        MIDOX
+        <span class="accent">VIP</span>
+      </h1>
+      <p class="hero-sub reveal" style="transition-delay:.2s">
+        "النمرة هي مرايتك — جربها في تيليفونك وتأكد، عاد خلصنا"
+      </p>
+      <div class="hero-cta reveal" style="transition-delay:.3s">
+        <a href="https://wa.me/212638388885" target="_blank" rel="noopener" class="btn-gold">
+          <i class="fa-brands fa-whatsapp"></i> احجز رقمك الآن
+        </a>
+        <a href="#catalog" class="btn-wa">
+          <i class="fa-solid fa-table-cells-large"></i> تصفح الأرقام
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span>اهبط</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ── TRUST STRIP ── -->
+  <section id="trust">
+    <div class="trust-grid z1">
+      <div class="trust-item reveal">
+        <div class="trust-icon" style="background:rgba(230,0,126,.1);color:var(--inwi)"><i class="fa-solid fa-ban"></i></div>
+        <strong>بلا اشتراك</strong>
+        <p>Recharge بدون أي التزام شهري</p>
+      </div>
+      <div class="trust-item reveal" style="transition-delay:.1s">
+        <div class="trust-icon" style="background:rgba(212,175,55,.1);color:var(--gold)"><i class="fa-solid fa-truck-fast"></i></div>
+        <strong>توصيل فابور</strong>
+        <p>تال باب الدار مجاناً في جميع المدن</p>
+      </div>
+      <div class="trust-item reveal" style="transition-delay:.2s">
+        <div class="trust-icon" style="background:rgba(37,211,102,.1);color:var(--green-wa)"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+        <strong>جرب عاد خلص</strong>
+        <p>دفع بعد التأكد أن الرقم خدام 100%</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section id="how">
+    <div class="section-header reveal">
+      <p class="section-label">العملية</p>
+      <h2 class="section-title">كيفاش تتوصل بالرقم ديالك؟</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="steps-grid z1">
+      <div class="step-card reveal">
+        <div class="step-num">01</div>
+        <div class="step-icon-wrap" style="background:rgba(230,0,126,.1);color:var(--inwi)"><i class="fa-brands fa-whatsapp"></i></div>
+        <h4>حجز الرقم</h4>
+        <p>صيفط لينا الرقم لي عجبك فالواتساب باش نأكدو توفره ونسجلو الطلب ديالك.</p>
+      </div>
+      <div class="step-card reveal" style="transition-delay:.12s">
+        <div class="step-num">02</div>
+        <div class="step-icon-wrap" style="background:rgba(96,165,250,.1);color:#60a5fa"><i class="fa-solid fa-id-card"></i></div>
+        <h4>التسجيل والتوصيل</h4>
+        <p>كنسجلو النمرة بالبطاقة الوطنية ديالك وكنصيفطوها مع ليڤرور تال باب الدار مجاناً.</p>
+      </div>
+      <div class="step-card reveal" style="transition-delay:.24s">
+        <div class="step-num">03</div>
+        <div class="step-icon-wrap" style="background:rgba(37,211,102,.1);color:var(--green-wa)"><i class="fa-solid fa-circle-check"></i></div>
+        <h4>جرب عاد خلص</h4>
+        <p>ركب النمرة فتيليفونك وتأكد أنها خدامة وديالك 100% — عاد كتخلص للڤرور.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CATALOG ── -->
+  <section id="catalog">
+    <div class="section-header reveal">
+      <p class="section-label">الخزنة</p>
+      <h2 class="section-title">أرقام <span style="color:var(--inwi)">INWI</span> VIP</h2>
+      <div class="divider"></div>
+      <p style="font-size:.85rem;color:var(--muted);margin-top:.5rem;">أرقام أصلية بدون اشتراك — الكمية محدودة جداً</p>
+    </div>
+    <div id="catalog-container" class="z1"></div>
+  </section>
+
+  <!-- ── REVIEWS ── -->
+  <section id="reviews">
+    <div class="section-header reveal">
+      <p class="section-label">آراء الزبناء</p>
+      <h2 class="section-title">من الواتساب 💬</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="reviews-grid z1">
+      <div class="review-card reveal">
+        <div class="review-header">
+          <div class="review-meta"><strong>Ayoub — Casa</strong><span><i class="fa-solid fa-circle-check"></i> مشتري مؤكد</span></div>
+          <div class="review-avatar" style="background:linear-gradient(135deg,#3b82f6,#7c3aed)">A</div>
+        </div>
+        <div class="review-bubble">"Salam khoya, wslatni la carte lyouma. khedma n9iya tbarklah w rkbt'ha khdmat mzyan w l9it smiti fiha, chokran bzaf 3la tawsil l fabour 🙏"</div>
+        <div class="review-time"><span>14:30</span><i class="fa-solid fa-check-double" style="color:#60a5fa"></i></div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:.12s">
+        <div class="review-header">
+          <div class="review-meta"><strong>Khadija — Agadir</strong><span><i class="fa-solid fa-circle-check"></i> مشتري مؤكد</span></div>
+          <div class="review-avatar" style="background:linear-gradient(135deg,var(--inwi),#7f1d1d)">K</div>
+        </div>
+        <div class="review-bubble">"Merci beaucoup MIDOX VIP ! Service top o drari m39oolin w z3emt mli glto lia jrebi 3ad khlssi. Je recommande à 100% ✨"</div>
+        <div class="review-time"><span>11:15</span><i class="fa-solid fa-check-double" style="color:#60a5fa"></i></div>
+      </div>
+      <div class="review-card reveal" style="transition-delay:.24s">
+        <div class="review-header">
+          <div class="review-meta"><strong>Othmane — Tanger</strong><span><i class="fa-solid fa-circle-check"></i> مشتري مؤكد</span></div>
+          <div class="review-avatar" style="background:linear-gradient(135deg,#d97706,#c2410c)">O</div>
+        </div>
+        <div class="review-bubble">"Khoya lah yr7m lwalidin, numéro Inwi 3ta lhiba f lkhedma. lkhlas hta jrbtha 9dam livreur, khedma dial rjal saraha."</div>
+        <div class="review-time"><span>Aujourd'hui</span><i class="fa-solid fa-check-double" style="color:#60a5fa"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p class="brand">MIDOX VIP NUMÉRO</p>
+    <p style="margin-bottom:1.2rem">© 2026 جميع الأرقام بدون اشتراك — الدفع عند الاستلام بعد التجربة.</p>
+    <a href="https://wa.me/212638388885" target="_blank" rel="noopener" class="btn-wa" style="margin:0 auto">
+      <i class="fa-brands fa-whatsapp"></i> تواصل معنا
+    </a>
+  </footer>
+
+  <!-- ── FLOATING WA ── -->
+  <a id="wa-float" href="https://wa.me/212638388885" target="_blank" rel="noopener" aria-label="واتساب">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- ── SALES POPUP ── -->
+  <div id="sales-popup" role="status" aria-live="polite">
+    <div class="popup-icon"><i class="fa-solid fa-cart-circle-check"></i></div>
+    <div class="popup-body">
+      <p id="popup-name">ياسين من كازا استلم رقم VIP</p>
+      <p class="popup-tag"><i class="fa-solid fa-tag"></i> استفاد من عرض التخفيض</p>
+      <p class="popup-num" id="popup-num">06 99 36 ✨</p>
+    </div>
+  </div>
+
+  <!-- ──────────────────────────── SCRIPTS ──────────────────────────── -->
+  <script>
+    /* ── CONFIG ── */
+    const WA = "https://wa.me/212638388885";
+    const WA_NUM = "212638388885";
+
+    /* ── WHATSAPP HELPERS ── */
+    function wa(msg) {
+      window.open(`${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+    function waGeneral() {
+      wa("مرحباً MIDOX VIP NUMÉRO ✨\nأود الاستفسار عن أرقام INWI المتوفرة.\n\n✅ (أؤكد: توصيل مجاني، بدون اشتراك، دفع عند الاستلام)\n\n👤 الاسم: \n📍 المدينة: ");
+    }
+    function waOrder(num, np, op) {
+      wa(`مرحباً MIDOX VIP NUMÉRO ✨\nأود حجز هذا الرقم:\n\n🔢 ${num}\n💰 ${np} DH (عوض ${op} DH)\n\n✅ (بدون اشتراك — دفع عند الاستلام)\n\n👤 الاسم: \n📍 العنوان: \n🏙️ المدينة: `);
+    }
+
+    /* ── LIVE VISITOR COUNT ── */
+    const vcEl = document.getElementById('visitor-count');
+    setInterval(() => {
+      let v = parseInt(vcEl.textContent);
+      v += Math.floor(Math.random() * 5) - 2;
+      if (v < 45) v = 58; if (v > 115) v = 94;
+      vcEl.textContent = v;
+    }, 5000);
+
+    /* ── CATALOG DATA ── */
+    const catalog = [
+      {
+        tier: "👑 MIDOX INWI VIP", color: "var(--inwi)", icon: "fa-crown",
+        np: 200, op: 400,
+        numbers: ['06 99 36 66 62','07 20 86 88 88','07 11 11 93 74','07 17 22 22 32']
+      },
+      {
+        tier: "💎 BLACK DIAMOND", color: "#e2e8f0", icon: "fa-gem",
+        np: 200, op: 350,
+        numbers: ['07 14 44 49 47','07 13 33 39 88','07 03 34 44 40','06 38 78 88 81','07 12 11 12 28','07 22 20 20 01','07 05 66 61 61','06 00 20 50 12']
+      },
+      {
+        tier: "🥇 GOLD PREMIUM", color: "var(--gold)", icon: "fa-medal",
+        np: 150, op: 250,
+        numbers: ['06 29 01 11 13','06 29 94 44 41','06 87 77 79 50','07 17 58 88 87','07 24 44 41 97','06 01 11 10 40','06 00 50 20 38','07 07 66 63 69','06 30 33 38 18','06 34 34 67 57']
+      },
+      {
+        tier: "🥈 SILVER EXCLUSIVE", color: "#94a3b8", icon: "fa-star",
+        np: 100, op: 180,
+        numbers: ['06 34 38 33 73','06 09 39 01 07','07 06 06 36 79','06 04 03 89 84','07 05 05 76 81','07 03 22 06 00','06 07 03 13 11','07 24 01 23 01','07 05 11 19 13','07 20 05 07 44','07 05 70 74 08','06 02 44 01 11','06 35 38 28 35','06 99 46 46 49','07 10 14 44 48','06 33 37 42 84','07 03 33 81 35','07 20 43 20 59','07 16 34 94 44','07 25 88 33 03']
+      }
+    ];
+
+    /* ── NUMBER ANALYSER ── */
+    function analyse(n) {
+      const d = n.replace(/\s/g,'');
+      let score = 85, reason;
+      if (/(\d)\1{3}/.test(d)) { score = 99; reason = "هيبة ملكية! أرقام متطابقة تعكس فخامة مطلقة ومستحيل الكلايان ينساها."; }
+      else if (/(\d)\1{2}/.test(d)) { score = 95; reason = "ثلاثي مرعب! تركيبة تخطف العين من أول مكالمة ومثالية للبزنس."; }
+      else if (/(\d\d)\1/.test(d)) { score = 93; reason = "إيقاع مزدوج متناسق كيعطي نغمة زوينة فالنطق ويمثّل الاحترافية."; }
+      else if (/00$|11$|99$|88$|77$/.test(d)) { score = 91; reason = "خاتمة فخمة! نهايات مزدوجة تعطي انطباعاً بالثقة قبل ما تجاوب."; }
+      else if (/123|234|345|456|567|678|789/.test(d)) { score = 89; reason = "تسلسل رقمي ذكي ساهل فالحفظ ويعطي انطباع الدقة والتنظيم."; }
+      else { score = 88; reason = "انسيابية في الحفظ! تسلسل مريح للعين واللسان يعزز العلامة التجارية."; }
+      score = Math.min(99, score + Math.floor(Math.random() * 3));
+      return { score, reason };
+    }
+
+    /* ── RENDER CATALOG ── */
+    const allNums = [];
+    const container = document.getElementById('catalog-container');
+
+    catalog.forEach(cat => {
+      const pct = Math.round(((cat.op - cat.np) / cat.op) * 100);
+      let html = `
+        <div class="cat-tier-header reveal">
+          <h4 style="color:${cat.color}">${cat.tier}</h4>
+          <i class="fa-solid ${cat.icon}" style="color:${cat.color}"></i>
+        </div>
+        <div class="numbers-grid">`;
+
+      cat.numbers.forEach(num => {
+        allNums.push(num);
+        const { score, reason } = analyse(num);
+        html += `
+          <article class="num-card reveal">
+            <span class="card-badge">−${pct}% PROMO</span>
+            <div class="card-score">
+              <div class="score-badge">
+                <span>VIP Score</span>
+                <strong>${score}<span style="font-size:.6rem;color:var(--muted)">/100</span></strong>
+              </div>
+              <p class="card-network"><i class="fa-solid fa-check"></i> INWI بدون اشتراك</p>
+            </div>
+            <p class="card-number" dir="ltr">${num}</p>
+            <div class="card-reason">
+              <div class="card-reason-label"><i class="fa-solid fa-lightbulb" style="color:var(--gold)"></i> علاش تختار هاد الرقم؟</div>
+              ${reason}
+            </div>
+            <div class="card-footer">
+              <div class="price-block">
+                <p class="price-old">${cat.op} DH</p>
+                <p class="price-new">${cat.np} <span>DH</span></p>
+                <p class="price-note"><i class="fa-solid fa-truck"></i> توصيل فابور — جرب عاد خلص</p>
+              </div>
+              <button
+                onclick="waOrder('${num}','${cat.np}','${cat.op}')"
+                class="btn-wa"
+                aria-label="حجز الرقم ${num} عبر الواتساب"
+              ><i class="fa-brands fa-whatsapp"></i> حجز</button>
+            </div>
+          </article>`;
+      });
+      html += `</div>`;
+      container.innerHTML += html;
+    });
+
+    /* ── SCROLL REVEAL ── */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ── SALES POPUP ── */
+    const names  = ["سلمى","ياسين","مريم","سفيان","فاطمة","عصام","يوسف","أمينة","أيوب","خديجة","حمزة","سناء"];
+    const cities = ["مراكش","كازا","الرباط","طنجة","أكادير","فاس","وجدة","مكناس"];
+    const popup  = document.getElementById('sales-popup');
+    const pName  = document.getElementById('popup-name');
+    const pNum   = document.getElementById('popup-num');
+    let lastPop  = -1;
+
+    function showPopup() {
+      let i; do { i = Math.floor(Math.random() * names.length); } while (i === lastPop);
+      lastPop = i;
+      const city  = cities[Math.floor(Math.random() * cities.length)];
+      const num   = allNums[Math.floor(Math.random() * allNums.length)];
+      pName.textContent = `${names[i]} من ${city} استلم(ت) رقم VIP`;
+      pNum.textContent  = num.substring(0, 8) + ' ** ✨';
+      popup.classList.add('show');
+      setTimeout(() => popup.classList.remove('show'), 4500);
+    }
+    setTimeout(() => { showPopup(); setInterval(showPopup, 10000); }, 3000);
+  </script>
+</body>
+</html>
