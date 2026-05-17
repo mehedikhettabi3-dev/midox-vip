@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: midox-vip
+    runtime: python
+    repo: https://github.com/mehedikhettabi3-dev/midox-vip
+    branch: master
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 2
+    autoDeploy: true
+    plan: free
+    region: oregon
+    pythonVersion: 3.11
+    envVars:
+      - key: PORT
+        value: 10000
